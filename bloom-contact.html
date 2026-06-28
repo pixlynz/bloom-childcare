@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Bloom Childcare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:      #FAF8F4;
+      --cream-dk:   #F0EBE3;
+      --blush:      #DBA8AC;
+      --blush-lt:   #F4E3E4;
+      --blush-bg:   #FAF0F1;
+      --terra:      #C4623A;
+      --terra-lt:   #EDD5C8;
+      --terra-dk:   #A34E2C;
+      --mustard:    #C98A28;
+      --mustard-lt: #F5E4BF;
+      --navy:       #3D5A70;
+      --navy-dk:    #2A3D50;
+      --navy-lt:    #D0DCE5;
+      --sage:       #7A9472;
+      --sage-lt:    #C8D8C4;
+      --sage-bg:    #EDF3EC;
+      --grey-blue:  #A8B8C4;
+      --text:       #2A3D50;
+      --text-md:    #5C6E7A;
+      --text-lt:    #8A9BA6;
+      --white:      #FFFFFF;
+      --border:     #E8E0D8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; line-height: 1.65; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    p { font-size: 1rem; color: var(--text-md); line-height: 1.8; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(250,248,244,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--navy-dk); line-height: 1; }
+    .nav-logo-text span { display: block; font-size: 0.7rem; font-weight: 400; font-style: italic; color: var(--terra); letter-spacing: 0.12em; font-family: 'DM Sans', sans-serif; margin-top: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a {
+      display: block; padding: 0 1.1rem; height: 72px; line-height: 72px;
+      font-size: 0.88rem; font-weight: 500; color: var(--text-md);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links > li > a:hover { color: var(--terra); }
+    .nav-dropdown {
+      position: absolute; top: 100%; left: 0;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 0.5rem 0;
+      min-width: 200px;
+      box-shadow: 0 8px 32px rgba(42,61,80,0.12);
+      opacity: 0; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      list-style: none;
+    }
+    .nav-links > li:hover .nav-dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .nav-dropdown li a { display: block; padding: 0.55rem 1.2rem; font-size: 0.85rem; color: var(--text-md); transition: color 0.15s, background 0.15s; border-radius: 0.5rem; margin: 0 0.3rem; }
+    .nav-dropdown li a:hover { color: var(--terra); background: var(--terra-lt); }
+    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-socials { display: flex; gap: 0.6rem; }
+    .nav-socials a { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--text-lt); transition: color 0.2s; }
+    .nav-socials a:hover { color: var(--terra); }
+    .btn-enrol {
+      background: var(--terra); color: var(--white);
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-enrol:hover { background: var(--terra-dk); transform: translateY(-1px); }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      background: var(--terra);
+      margin-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; top: -60px; left: -60px;
+      width: 260px; height: 260px;
+      border-radius: 55% 45% 60% 40%;
+      background: rgba(255,255,255,0.08);
+      pointer-events: none;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; bottom: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 40% 60% 50% 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .page-hero-inner {
+      padding: 8rem 5% 5rem;
+      max-width: 1320px;
+      margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      color: var(--white);
+      max-width: 680px;
+      margin-bottom: 0;
+      font-weight: 700;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--mustard-lt); }
+
+    /* ─── TAG LINE ─── */
+    .tag-line {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--terra);
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tag-dash { width: 24px; height: 1.5px; background: var(--terra); }
+
+    /* ─── CONTACT SECTION ─── */
+    .contact-section {
+      background: var(--cream);
+      padding: 5.5rem 0;
+    }
+    .contact-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 6rem; align-items: start;
+    }
+
+    /* Left column — contact details */
+    .contact-details h2 {
+      font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+      color: var(--navy-dk);
+      margin-bottom: 0.8rem;
+    }
+    .contact-details h2 em { font-style: italic; color: var(--terra); }
+    .contact-details > p {
+      font-size: 1rem; color: var(--text-md); line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .contact-detail-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-detail-item:first-of-type { border-top: 1px solid var(--border); }
+    .cdi-icon {
+      width: 40px; height: 40px; min-width: 40px;
+      background: var(--terra-lt); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cdi-label {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-lt); margin-bottom: 0.2rem;
+    }
+    .cdi-val { font-size: 0.97rem; color: var(--text); line-height: 1.5; }
+    .cdi-val a { color: var(--terra); }
+    .cdi-val a:hover { text-decoration: underline; }
+
+    /* Right column — form */
+    .contact-form-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 8px 32px rgba(42,61,80,0.07);
+    }
+    .contact-form-wrap h3 {
+      font-size: 1.4rem; color: var(--navy-dk);
+      margin-bottom: 0.4rem;
+    }
+    .contact-form-wrap > p {
+      font-size: 0.9rem; color: var(--text-lt);
+      margin-bottom: 2rem;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex; flex-direction: column; gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .form-group:last-of-type { margin-bottom: 0; }
+    .form-group label {
+      font-size: 0.8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-lt);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 0.6rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--terra);
+      background: var(--white);
+    }
+    .form-group textarea {
+      min-height: 120px; resize: vertical;
+    }
+    .form-submit {
+      margin-top: 1.5rem;
+      width: 100%;
+      background: var(--terra); color: var(--white);
+      padding: 0.9rem 2rem; border: none; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: var(--terra-dk); transform: translateY(-2px); }
+    .form-note {
+      font-size: 0.78rem; color: var(--text-lt);
+      margin-top: 1rem; text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ─── ENROLMENT CONDITIONS ─── */
+    .enrol-conditions {
+      background: var(--white);
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .enrol-conditions-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+    }
+    .enrol-conditions h4 { font-size: 0.85rem; font-weight: 600; color: var(--text-lt); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .enrol-conditions ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+    .enrol-conditions ul li { font-size: 0.82rem; color: var(--text-lt); display: flex; align-items: center; gap: 0.4rem; }
+    .enrol-conditions ul li::before { content: '·'; color: var(--terra); font-size: 1.2rem; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy-dk); color: rgba(255,255,255,0.65); }
+    .footer-main {
+      max-width: 1320px; margin: 0 auto; padding: 4.5rem 5% 3rem;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-logo { margin-bottom: 1rem; }
+    .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--white); display: block; }
+    .footer-logo-text span { color: var(--terra-lt); }
+    .footer-logo-sub { font-size: 0.72rem; font-style: italic; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 220px; margin-bottom: 1.5rem; }
+    .footer-socials { display: flex; gap: 0.6rem; }
+    .fsoc { width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .fsoc:hover { background: var(--terra); }
+    .footer-col h5 { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); margin-bottom: 1.1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a { font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--terra-lt); }
+    .footer-contact p { font-size: 0.88rem; margin-bottom: 0.5rem; line-height: 1.6; }
+    .footer-contact a { color: rgba(255,255,255,0.65); transition: color 0.2s; }
+    .footer-contact a:hover { color: var(--terra-lt); }
+    .footer-bottom-bar {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem 5%;
+      max-width: 1320px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom-bar a { color: var(--grey-blue); transition: color 0.2s; }
+    .footer-bottom-bar a:hover { color: var(--white); }
+
+    /* ─── HAMBURGER + MOBILE DRAWER ─── */
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy-dk); border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    nav.nav-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.nav-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-mobile-drawer {
+      display: none; position: absolute; top: 72px; left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 1.2rem 5% 1.5rem;
+      box-shadow: 0 8px 24px rgba(42,61,80,0.1);
+    }
+    .nav-mobile-drawer a {
+      display: block; padding: 0.75rem 0;
+      font-size: 1rem; font-weight: 500; color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile-drawer a:last-child { border-bottom: none; }
+    .nav-mobile-drawer a:hover { color: var(--terra); }
+    nav.nav-open .nav-mobile-drawer { display: block; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      /* Nav */
+      .nav-links { display: none; }
+      .nav-socials { display: none; }
+      .nav-hamburger { display: flex; }
+
+      /* Page hero */
+      .page-hero-inner { padding: 4rem 5% 3rem; }
+      .page-hero h1 { font-size: 2.2rem; }
+
+      /* Contact grid */
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+
+      /* Footer */
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 5% 2rem; }
+      .footer-brand { grid-column: span 2; }
+      .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 0.5rem; font-size: 0.75rem; }
+
+      /* General section padding */
+      .enrol-conditions { padding: 2rem 0; }
+      .enrol-conditions ul { flex-direction: column; gap: 0.4rem; }
+
+      /* Section headings */
+      h2 { font-size: clamp(1.5rem, 6vw, 2rem) !important; }
+    }
+    @media (max-width: 480px) {
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: span 1; }
+      .page-hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-text">
+        Bloom Childcare
+        <span>Where children grow</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="bloom-about.html">About</a>
+        <ul class="nav-dropdown">
+          <li><a href="bloom-about.html#vision">Vision &amp; Values</a></li>
+          <li><a href="bloom-about.html#curriculum">Curriculum</a></li>
+          <li><a href="bloom-about.html#environments">Environments</a></li>
+          <li><a href="bloom-about.html#nutrition">Nutrition</a></li>
+          <li><a href="bloom-about.html#sustainability">Sustainability</a></li>
+        </ul>
+      </li>
+      <li><a href="bloom-classrooms.html">Classrooms</a></li>
+      <li><a href="bloom-our-centre.html">Our Centre</a></li>
+      <li><a href="bloom-contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="nav-socials">
+        <a href="#" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <a href="bloom-contact.html" class="btn-enrol">Enquire Now</a>
+      <button class="nav-hamburger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('nav-open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-drawer">
+    <a href="bloom-about.html">About</a>
+    <a href="bloom-classrooms.html">Classrooms</a>
+    <a href="bloom-our-centre.html">Our Centre</a>
+    <a href="bloom-contact.html">Contact</a>
+    <a href="bloom-contact.html" style="margin-top:0.75rem; background:var(--terra); color:var(--white); text-align:center; border-radius:50px; padding:0.75rem 1rem; font-weight:600; border-bottom:none;">Enquire Now</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE HERO
+════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="tag-line" style="color:rgba(255,255,255,0.65);"><div class="tag-dash" style="background:rgba(255,255,255,0.45);"></div> Contact</div>
+    <h1>Get in <em>touch</em></h1>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT SECTION
+════════════════════════════════════════════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+
+    <!-- Left: contact details -->
+    <div class="contact-details">
+      <div class="tag-line"><div class="tag-dash"></div> We'd love to hear from you</div>
+      <h2>Come and see<br>Bloom for <em>yourself</em></h2>
+      <p>Whether you'd like to book a tour, ask a question, or simply find out if we have a place available — we're here and happy to help.</p>
+
+      <div class="contact-detail-item">
+        <div class="cdi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="cdi-label">Address</div>
+          <div class="cdi-val">42 Garden Grove, Greenfield</div>
+        </div>
+      </div>
+
+      <div class="contact-detail-item">
+        <div class="cdi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.0 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <div class="cdi-label">Phone</div>
+          <div class="cdi-val"><a href="tel:090000000">(09) 000 0000</a></div>
+        </div>
+      </div>
+
+      <div class="contact-detail-item">
+        <div class="cdi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div>
+          <div class="cdi-label">Email</div>
+          <div class="cdi-val"><a href="mailto:hello@bloomchildcare.co.nz">hello@bloomchildcare.co.nz</a></div>
+        </div>
+      </div>
+
+      <div class="contact-detail-item">
+        <div class="cdi-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="cdi-label">Hours</div>
+          <div class="cdi-val">Monday – Friday<br>7:00am – 6:00pm</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: enquiry form -->
+    <div class="contact-form-wrap">
+      <h3>Send us an enquiry</h3>
+      <p>We'll get back to you within one business day.</p>
+
+      <form action="#" method="post" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="parent-name">Your name</label>
+            <input type="text" id="parent-name" name="parent_name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="jane@email.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="04xx xxx xxx" />
+          </div>
+          <div class="form-group">
+            <label for="child-name">Child's name</label>
+            <input type="text" id="child-name" name="child_name" placeholder="First name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="child-age">Child's age</label>
+          <select id="child-age" name="child_age">
+            <option value="" disabled selected>Select age group</option>
+            <option value="0-12m">6 weeks – 12 months (Seedlings)</option>
+            <option value="1-2">1 – 2 years (Buds)</option>
+            <option value="2-3">2 – 3 years (Sprouts)</option>
+            <option value="3-5">3 – 5 years (Blossoms)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us a little about your family and what you're looking for — or ask us anything at all."></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">Send Enquiry</button>
+        <p class="form-note">Your information is kept private and will never be shared with third parties.</p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ENROLMENT CONDITIONS
+════════════════════════════════════════════ -->
+<div class="enrol-conditions">
+  <div class="enrol-conditions-inner">
+    <h4>Enrolment Conditions</h4>
+    <ul>
+      <li>Minimum 2 days per week</li>
+      <li>20 Hours ECE funding available — eligibility via the Ministry of Education</li>
+      <li>Fees invoiced fortnightly in advance</li>
+      <li>4 weeks' written notice required to change or cease care</li>
+      <li>Immunisation records required prior to commencement</li>
+      <li>All enquiries subject to availability</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div style="margin-bottom:0.3rem;">
+          <span class="footer-logo-text">Bloom <span>Childcare</span></span>
+        </div>
+        <span class="footer-logo-sub">Where children grow · Greenfield NZ</span>
+      </div>
+      <p>Nurturing little ones to grow, discover, and bloom — one joyful, curious day at a time.</p>
+      <div class="footer-socials">
+        <a href="#" class="fsoc" title="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="fsoc" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="rgba(255,255,255,0.7)" stroke="none"/></svg></a>
+        <a href="#" class="fsoc" title="Pinterest"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.76 1.27-5.38 1.27-5.38s-.32-.65-.32-1.6c0-1.5.87-2.63 1.95-2.63.92 0 1.37.69 1.37 1.52 0 .93-.59 2.32-.9 3.61-.25 1.07.54 1.95 1.59 1.95 1.9 0 3.18-2.43 3.18-5.32 0-2.19-1.48-3.82-3.94-3.82-2.87 0-4.67 2.15-4.67 4.55 0 .82.24 1.41.61 1.85.07.08.08.15.06.24l-.22.9c-.04.14-.13.17-.3.1-1.12-.46-1.63-1.69-1.63-3.07 0-2.86 2.4-6.3 7.17-6.3 3.84 0 6.38 2.79 6.38 5.79 0 3.96-2.2 6.93-5.42 6.93-1.08 0-2.1-.58-2.45-1.24l-.68 2.56c-.25.93-.9 2.08-1.34 2.77.95.28 1.97.44 3.01.44 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="bloom-about.html#vision">Vision &amp; Values</a></li>
+        <li><a href="bloom-about.html#curriculum">Curriculum</a></li>
+        <li><a href="bloom-about.html#environments">Environments</a></li>
+        <li><a href="bloom-about.html#nutrition">Nutrition</a></li>
+        <li><a href="bloom-about.html#sustainability">Sustainability</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Classrooms</h5>
+      <ul>
+        <li><a href="bloom-classrooms.html">Seedlings (0–12m)</a></li>
+        <li><a href="bloom-classrooms.html">Buds (1–2 yrs)</a></li>
+        <li><a href="bloom-classrooms.html">Sprouts (2–3 yrs)</a></li>
+        <li><a href="bloom-classrooms.html">Blossoms (3–5 yrs)</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>More</h5>
+      <ul>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">CCS Information</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h5>Contact</h5>
+      <p><a href="tel:090000000">(09) 000 0000</a></p>
+      <p><a href="mailto:hello@bloomchildcare.co.nz">hello@bloomchildcare.co.nz</a></p>
+      <p style="margin-top:0.8rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">42 Garden Grove<br>Greenfield</p>
+    </div>
+  </div>
+
+  <div style="max-width:1320px; margin:0 auto; padding: 0 5%;">
+    <div class="footer-bottom-bar">
+      <span>©2026 Bloom Childcare. All Rights Reserved.</span>
+      <span>
+        <a href="#">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="#">Terms of Service</a>
+        &nbsp;·&nbsp;
+        <a href="#">Complaints Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

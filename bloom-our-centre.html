@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Centre — Bloom Childcare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:      #FAF8F4;
+      --cream-dk:   #F0EBE3;
+      --blush:      #DBA8AC;
+      --blush-lt:   #F4E3E4;
+      --blush-bg:   #FAF0F1;
+      --terra:      #C4623A;
+      --terra-lt:   #EDD5C8;
+      --terra-dk:   #A34E2C;
+      --mustard:    #C98A28;
+      --mustard-lt: #F5E4BF;
+      --navy:       #3D5A70;
+      --navy-dk:    #2A3D50;
+      --navy-lt:    #D0DCE5;
+      --sage:       #7A9472;
+      --sage-lt:    #C8D8C4;
+      --sage-bg:    #EDF3EC;
+      --grey-blue:  #A8B8C4;
+      --text:       #2A3D50;
+      --text-md:    #5C6E7A;
+      --text-lt:    #8A9BA6;
+      --white:      #FFFFFF;
+      --border:     #E8E0D8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; line-height: 1.65; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    p { font-size: 1rem; color: var(--text-md); line-height: 1.8; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(250,248,244,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--navy-dk); line-height: 1; }
+    .nav-logo-text span { display: block; font-size: 0.7rem; font-weight: 400; font-style: italic; color: var(--terra); letter-spacing: 0.12em; font-family: 'DM Sans', sans-serif; margin-top: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a {
+      display: block; padding: 0 1.1rem; height: 72px; line-height: 72px;
+      font-size: 0.88rem; font-weight: 500; color: var(--text-md);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links > li > a:hover { color: var(--terra); }
+    .nav-dropdown {
+      position: absolute; top: 100%; left: 0;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 0.5rem 0;
+      min-width: 200px;
+      box-shadow: 0 8px 32px rgba(42,61,80,0.12);
+      opacity: 0; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      list-style: none;
+    }
+    .nav-links > li:hover .nav-dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .nav-dropdown li a { display: block; padding: 0.55rem 1.2rem; font-size: 0.85rem; color: var(--text-md); transition: color 0.15s, background 0.15s; border-radius: 0.5rem; margin: 0 0.3rem; }
+    .nav-dropdown li a:hover { color: var(--terra); background: var(--terra-lt); }
+    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-socials { display: flex; gap: 0.6rem; }
+    .nav-socials a { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--text-lt); transition: color 0.2s; }
+    .nav-socials a:hover { color: var(--terra); }
+    .btn-enrol {
+      background: var(--terra); color: var(--white);
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-enrol:hover { background: var(--terra-dk); transform: translateY(-1px); }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      background: var(--navy-dk);
+      margin-top: 72px;
+    }
+    .page-hero-inner {
+      padding: 8rem 5% 5rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      color: var(--white);
+      max-width: 680px;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--blush); }
+    .page-hero-sub {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.1rem;
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    /* ─── TAG LINE ─── */
+    .tag-line {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--terra);
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tag-dash { width: 24px; height: 1.5px; background: var(--terra); }
+
+    /* ─── LINK ARROW ─── */
+    .link-arrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-weight: 600; font-size: 0.9rem; color: var(--terra);
+      transition: gap 0.2s;
+    }
+    .link-arrow:hover { gap: 0.8rem; }
+    .link-arrow svg { transition: transform 0.2s; }
+    .link-arrow:hover svg { transform: translateX(3px); }
+
+    /* ─── FEATURES SECTION ─── */
+    .features-section { background: var(--white); padding: 5.5rem 0; }
+    .features-header {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+      margin-bottom: 0;
+    }
+    .features-header h2 {
+      font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+      color: var(--navy-dk);
+    }
+    .features-header h2 em { font-style: italic; color: var(--terra); }
+    .features-header p { font-size: 1.05rem; color: var(--text-md); line-height: 1.8; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1320px; margin: 3.5rem auto 0; padding: 0 5%;
+    }
+    .feature-item { display: flex; flex-direction: column; }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.1rem; flex-shrink: 0;
+    }
+    .feature-item h3 { font-size: 1rem; color: var(--navy-dk); margin-bottom: 0.4rem; font-family: 'Playfair Display', serif; }
+    .feature-item p { font-size: 0.88rem; color: var(--text-md); line-height: 1.65; }
+
+    /* ─── GALLERY ─── */
+    .gallery { background: var(--cream-dk); padding: 5rem 0; }
+    .gallery-inner { max-width: 1320px; margin: 0 auto; padding: 0 5%; }
+    .gallery-header { margin-bottom: 2.5rem; }
+    .gallery-header h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--navy-dk); }
+    .gallery-header h2 em { font-style: italic; color: var(--terra); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 0.75rem;
+    }
+    .gallery-grid .g-item { overflow: hidden; }
+    .gallery-grid .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .gallery-grid .g-item:hover img { transform: scale(1.04); }
+    .gallery-grid .g-wide { grid-column: span 2; }
+
+    /* ─── LOCATION SECTION ─── */
+    .location-section { background: var(--white); padding: 5.5rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .location-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .location-inner h2 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); color: var(--navy-dk); margin-bottom: 1rem; }
+    .location-inner h2 em { font-style: italic; color: var(--terra); }
+    .location-inner > div > p { font-size: 1rem; color: var(--text-md); line-height: 1.8; margin-bottom: 0.5rem; }
+    .centre-details { margin-top: 2rem; margin-bottom: 2rem; }
+    .centre-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .centre-detail:first-child { border-top: 1px solid var(--border); }
+    .cd-icon {
+      width: 38px; height: 38px; min-width: 38px;
+      background: var(--terra-lt); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cd-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-lt); margin-bottom: 0.15rem; }
+    .cd-val { font-size: 0.97rem; color: var(--text); }
+    .location-photo-card {
+      border-radius: 1.5rem; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(42,61,80,0.12);
+      border: 1px solid var(--border);
+      background: var(--cream-dk);
+    }
+    .location-photo-card img {
+      width: 100%; aspect-ratio: 4/3;
+      object-fit: cover; display: block;
+    }
+    .location-photo-footer {
+      padding: 1.2rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .location-photo-footer span { font-size: 0.85rem; color: var(--text-md); }
+    .map-link {
+      font-size: 0.82rem; font-weight: 600; color: var(--terra);
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+
+    /* ─── TOUR CTA ─── */
+    .tour-cta {
+      background: var(--terra);
+      padding: 5rem 0;
+      text-align: center;
+    }
+    .tour-cta-inner { max-width: 680px; margin: 0 auto; padding: 0 5%; }
+    .tour-cta h2 {
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+      color: var(--white);
+      margin-bottom: 1.1rem;
+    }
+    .tour-cta h2 em { font-style: italic; color: var(--mustard-lt); }
+    .tour-cta p { font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.75; margin-bottom: 2rem; }
+    .btn-white {
+      display: inline-block;
+      background: var(--white); color: var(--terra);
+      padding: 0.8rem 2.2rem; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--cream); padding: 5.5rem 0; }
+    .testi-header {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      margin-bottom: 3rem;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .testi-header h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--navy-dk); }
+    .testi-grid {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .testi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(42,61,80,0.08); }
+    .testi-stars { font-size: 0.9rem; color: var(--mustard); letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .testi-quote { font-size: 0.97rem; color: var(--text-md); line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+    .testi-rule { height: 1px; background: var(--border); margin-bottom: 1.2rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testi-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--terra-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--terra);
+      font-weight: 700;
+    }
+    .testi-av.b { background: var(--navy-lt); color: var(--navy); }
+    .testi-av.c { background: var(--sage-bg); color: var(--sage); }
+    .testi-name { font-size: 0.9rem; font-weight: 600; color: var(--navy-dk); }
+    .testi-sub { font-size: 0.78rem; color: var(--text-lt); }
+    .testi-deco { position: absolute; bottom: 1rem; right: 1.2rem; opacity: 0.08; }
+
+    /* ─── ENROLMENT CONDITIONS ─── */
+    .enrol-conditions {
+      background: var(--white);
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .enrol-conditions-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+    }
+    .enrol-conditions h4 { font-size: 0.85rem; font-weight: 600; color: var(--text-lt); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .enrol-conditions ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+    .enrol-conditions ul li { font-size: 0.82rem; color: var(--text-lt); display: flex; align-items: center; gap: 0.4rem; }
+    .enrol-conditions ul li::before { content: '·'; color: var(--terra); font-size: 1.2rem; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy-dk); color: rgba(255,255,255,0.65); }
+    .footer-main {
+      max-width: 1320px; margin: 0 auto; padding: 4.5rem 5% 3rem;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-logo { margin-bottom: 1rem; }
+    .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--white); display: block; }
+    .footer-logo-text span { color: var(--terra-lt); }
+    .footer-logo-sub { font-size: 0.72rem; font-style: italic; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 220px; margin-bottom: 1.5rem; }
+    .footer-socials { display: flex; gap: 0.6rem; }
+    .fsoc { width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .fsoc:hover { background: var(--terra); }
+    .footer-col h5 { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); margin-bottom: 1.1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a { font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--terra-lt); }
+    .footer-contact p { font-size: 0.88rem; margin-bottom: 0.5rem; line-height: 1.6; }
+    .footer-contact a { color: rgba(255,255,255,0.65); transition: color 0.2s; }
+    .footer-contact a:hover { color: var(--terra-lt); }
+    .footer-bottom-bar {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem 5%;
+      max-width: 1320px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom-bar a { color: var(--grey-blue); transition: color 0.2s; }
+    .footer-bottom-bar a:hover { color: var(--white); }
+
+    /* ─── HAMBURGER + MOBILE DRAWER ─── */
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy-dk); border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    nav.nav-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.nav-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-mobile-drawer {
+      display: none; position: absolute; top: 72px; left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 1.2rem 5% 1.5rem;
+      box-shadow: 0 8px 24px rgba(42,61,80,0.1);
+    }
+    .nav-mobile-drawer a {
+      display: block; padding: 0.75rem 0;
+      font-size: 1rem; font-weight: 500; color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile-drawer a:last-child { border-bottom: none; }
+    .nav-mobile-drawer a:hover { color: var(--terra); }
+    nav.nav-open .nav-mobile-drawer { display: block; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .features-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .location-inner { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-rows: 200px 200px; }
+    }
+    @media (max-width: 768px) {
+      /* Nav */
+      .nav-links { display: none; }
+      .nav-socials { display: none; }
+      .nav-hamburger { display: flex; }
+
+      /* Page hero */
+      .page-hero-inner { padding: 4rem 5% 3rem; }
+      .page-hero h1 { font-size: 2.2rem; }
+      .page-hero-sub { font-size: 0.95rem; }
+
+      /* Features grid */
+      .features-header-inner { grid-template-columns: 1fr; gap: 1rem; }
+      .features-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+      /* Gallery */
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-grid .g-wide { grid-column: span 2; }
+
+      /* Testimonials */
+      .testi-grid { grid-template-columns: 1fr; }
+      .testi-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+
+      /* Centre info */
+      .centre-info-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      /* Footer */
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 5% 2rem; }
+      .footer-brand { grid-column: span 2; }
+      .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 0.5rem; font-size: 0.75rem; }
+
+      /* General section padding */
+      .testimonials { padding: 3.5rem 0; }
+      .enrol-conditions { padding: 2rem 0; }
+      .enrol-conditions ul { flex-direction: column; gap: 0.4rem; }
+
+      /* Section headings */
+      h2 { font-size: clamp(1.5rem, 6vw, 2rem) !important; }
+    }
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: span 1; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid .g-wide { grid-column: span 1; }
+      .page-hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-text">
+        Bloom Childcare
+        <span>Where children grow</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="bloom-about.html">About</a>
+        <ul class="nav-dropdown">
+          <li><a href="bloom-about.html#vision">Vision &amp; Values</a></li>
+          <li><a href="bloom-about.html#curriculum">Curriculum</a></li>
+          <li><a href="bloom-about.html#environments">Environments</a></li>
+          <li><a href="bloom-about.html#nutrition">Nutrition</a></li>
+          <li><a href="bloom-about.html#sustainability">Sustainability</a></li>
+        </ul>
+      </li>
+      <li><a href="bloom-classrooms.html">Classrooms</a></li>
+      <li><a href="bloom-our-centre.html">Our Centre</a></li>
+      <li><a href="bloom-contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="nav-socials">
+        <a href="#" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <a href="bloom-contact.html" class="btn-enrol">Enquire Now</a>
+      <button class="nav-hamburger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('nav-open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-drawer">
+    <a href="bloom-about.html">About</a>
+    <a href="bloom-classrooms.html">Classrooms</a>
+    <a href="bloom-our-centre.html">Our Centre</a>
+    <a href="bloom-contact.html">Contact</a>
+    <a href="bloom-contact.html" style="margin-top:0.75rem; background:var(--terra); color:var(--white); text-align:center; border-radius:50px; padding:0.75rem 1rem; font-weight:600; border-bottom:none;">Enquire Now</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE HERO
+════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="tag-line" style="color:rgba(255,255,255,0.55);"><div class="tag-dash" style="background:rgba(255,255,255,0.35);"></div> Greenfield, NZ</div>
+    <h1>A place children <em>love</em> coming to</h1>
+    <p class="page-hero-sub">Purpose-built and beautifully maintained, our centre is designed to feel like a second home — for children and families alike.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURES
+════════════════════════════════════════════ -->
+<section class="features-section" id="spaces">
+  <div class="features-header">
+    <div>
+      <div class="tag-line"><div class="tag-dash"></div> Our Spaces</div>
+      <h2>Built for <em>childhood</em></h2>
+    </div>
+    <p>Every corner of Bloom has been designed with intention. From the natural light in our classrooms to the mud kitchen out back, this is a space where children feel genuinely free to be themselves.</p>
+  </div>
+
+  <div class="features-grid">
+
+    <!-- Outdoor Learning Garden -->
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--terra-lt);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22V12"/>
+          <path d="M12 12C12 8 8 4 4 4c0 4 4 8 8 8z"/>
+          <path d="M12 12c0-4 4-8 8-8 0 4-4 8-8 8z"/>
+        </svg>
+      </div>
+      <h3>Outdoor Learning Garden</h3>
+      <p>A dedicated garden space where children grow vegetables, observe insects, compost, and discover the natural world at their own pace.</p>
+    </div>
+
+    <!-- Natural Light Classrooms -->
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--mustard-lt);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C98A28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </div>
+      <h3>Natural Light Classrooms</h3>
+      <p>Every room is flooded with natural light and fitted with carefully chosen natural materials, soft furnishings, and calming colour palettes.</p>
+    </div>
+
+    <!-- Purpose-Built Kitchen -->
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--sage-lt);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9472" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+        </svg>
+      </div>
+      <h3>Purpose-Built Kitchen</h3>
+      <p>Our on-site kitchen produces fresh, seasonal meals daily — planned by a qualified nutritionist and cooked by our in-house chef.</p>
+    </div>
+
+    <!-- Safe Outdoor Play -->
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--terra-lt);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <path d="M15 7a4 4 0 010 8"/>
+          <path d="M22 21v-2a4 4 0 00-3-3.87"/>
+          <circle cx="9" cy="7" r="4"/>
+        </svg>
+      </div>
+      <h3>Safe Outdoor Play</h3>
+      <p>Our outdoor areas are fully fenced, age-appropriate, and packed with opportunities for climbing, digging, running, and imaginative play.</p>
+    </div>
+
+    <!-- Quiet Reading Nooks -->
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--mustard-lt);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C98A28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+        </svg>
+      </div>
+      <h3>Quiet Reading Nooks</h3>
+      <p>Tucked-away spaces with cushions, books, and soft lighting give children a place to rest, recharge, and get lost in a story.</p>
+    </div>
+
+    <!-- Parent Lounge -->
+    <div class="feature-item">
+      <div class="feature-icon" style="background:var(--sage-lt);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A9472" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+        </svg>
+      </div>
+      <h3>Parent Lounge</h3>
+      <p>A welcoming entry space for families — somewhere to settle in, share a moment with your child's educator, and feel genuinely connected to what's happening in their day.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GALLERY
+════════════════════════════════════════════ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <div class="tag-line"><div class="tag-dash"></div> Gallery</div>
+      <h2>See it <em>for yourself</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item g-wide">
+        <img src="classroom.jpg" alt="Bloom Childcare classroom" />
+      </div>
+      <div class="g-item">
+        <img src="teacher-on-couch-with-children.jpg" alt="Educator with children on a couch" />
+      </div>
+      <div class="g-item">
+        <img src="child-with-paint.jpg" alt="Child painting at Bloom Childcare" />
+      </div>
+      <div class="g-item">
+        <img src="playblocks.jpg" alt="Colourful play blocks" />
+      </div>
+      <div class="g-item">
+        <img src="classroom-2.jpg" alt="Second classroom at Bloom Childcare" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LOCATION & CONTACT
+════════════════════════════════════════════ -->
+<section class="location-section" id="find-us">
+  <div class="location-inner">
+    <div>
+      <div class="tag-line"><div class="tag-dash"></div> Find Us</div>
+      <h2>Find us in <em>Greenfield</em></h2>
+      <p>Our warm, purpose-built centre is nestled in the heart of Greenfield — easy to access, with dedicated parking and a welcoming entrance that both parents and children love arriving at each morning.</p>
+      <div class="centre-details">
+        <div class="centre-detail">
+          <div class="cd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="cd-label">Address</div>
+            <div class="cd-val">42 Garden Grove, Greenfield</div>
+          </div>
+        </div>
+        <div class="centre-detail">
+          <div class="cd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div>
+            <div class="cd-label">Hours</div>
+            <div class="cd-val">Monday – Friday, 7:00am – 6:00pm</div>
+          </div>
+        </div>
+        <div class="centre-detail">
+          <div class="cd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.0 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div>
+            <div class="cd-label">Phone</div>
+            <div class="cd-val">(09) 000 0000</div>
+          </div>
+        </div>
+        <div class="centre-detail">
+          <div class="cd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div class="cd-label">Email</div>
+            <div class="cd-val">hello@bloomchildcare.co.nz</div>
+          </div>
+        </div>
+      </div>
+      <a href="bloom-contact.html" class="link-arrow">
+        Book a tour
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+    <div class="location-photo-card">
+      <img src="child-at-table.jpg" alt="Child at a table at Bloom Childcare" />
+      <div class="location-photo-footer">
+        <span>Bloom Childcare · Greenfield NZ</span>
+        <a href="#" class="map-link">
+          Get Directions
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TOUR CTA
+════════════════════════════════════════════ -->
+<section class="tour-cta">
+  <div class="tour-cta-inner">
+    <h2>Come and see us — <em>book a tour</em></h2>
+    <p>The best way to know if Bloom is right for your family is to come and see it for yourself. Meet the team, explore the spaces, and let your child spend some time in their future classroom.</p>
+    <a href="bloom-contact.html" class="btn-white">Book a Tour</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-header">
+    <div>
+      <div class="tag-line"><div class="tag-dash"></div> Families</div>
+      <h2>What families<br>are saying</h2>
+    </div>
+    <a href="bloom-contact.html" class="link-arrow" style="margin-bottom: 0.5rem;">
+      Read more stories
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-quote">"Dropping Mia off used to be such a struggle — now she runs through the door! The educators genuinely know her, remember everything she loves, and she has absolutely blossomed this year. I couldn't recommend Bloom more highly."</p>
+      <div class="testi-rule"></div>
+      <div class="testi-author">
+        <div class="testi-av">SL</div>
+        <div>
+          <div class="testi-name">Sarah L.</div>
+          <div class="testi-sub">Mum to Mia, age 3 · Blossoms Room</div>
+        </div>
+      </div>
+      <div class="testi-deco">
+        <svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="7" rx="4" ry="7" fill="#C4623A"/><ellipse cx="20" cy="33" rx="4" ry="7" fill="#C4623A"/><ellipse cx="7" cy="20" rx="7" ry="4" fill="#DBA8AC"/><ellipse cx="33" cy="20" rx="7" ry="4" fill="#DBA8AC"/><circle cx="20" cy="20" r="6" fill="#C98A28"/></svg>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-quote">"We were nervous leaving Noah for the first time, but the whole team at Bloom made the transition so smooth and thoughtful. The daily photos and updates meant we never felt out of the loop — it felt like a true partnership from day one."</p>
+      <div class="testi-rule"></div>
+      <div class="testi-author">
+        <div class="testi-av b">JP</div>
+        <div>
+          <div class="testi-name">James &amp; Priya</div>
+          <div class="testi-sub">Parents of Noah, 18 months · Buds Room</div>
+        </div>
+      </div>
+      <div class="testi-deco">
+        <svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="7" rx="4" ry="7" fill="#3D5A70"/><ellipse cx="20" cy="33" rx="4" ry="7" fill="#3D5A70"/><ellipse cx="7" cy="20" rx="7" ry="4" fill="#A8B8C4"/><ellipse cx="33" cy="20" rx="7" ry="4" fill="#A8B8C4"/><circle cx="20" cy="20" r="6" fill="#C98A28"/></svg>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="testi-quote">"The garden program is something else — Lily came home last week telling me about the worms she found, the carrots they planted, and a ladybug she named Gerald. That's exactly the childhood I dreamed of for her."</p>
+      <div class="testi-rule"></div>
+      <div class="testi-author">
+        <div class="testi-av c">EC</div>
+        <div>
+          <div class="testi-name">Emma C.</div>
+          <div class="testi-sub">Mum to Lily, age 4 · Blossoms Room</div>
+        </div>
+      </div>
+      <div class="testi-deco">
+        <svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="7" rx="4" ry="7" fill="#7A9472"/><ellipse cx="20" cy="33" rx="4" ry="7" fill="#7A9472"/><ellipse cx="7" cy="20" rx="7" ry="4" fill="#C8D8C4"/><ellipse cx="33" cy="20" rx="7" ry="4" fill="#C8D8C4"/><circle cx="20" cy="20" r="6" fill="#C98A28"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ENROLMENT CONDITIONS
+════════════════════════════════════════════ -->
+<div class="enrol-conditions">
+  <div class="enrol-conditions-inner">
+    <h4>Enrolment Conditions</h4>
+    <ul>
+      <li>Minimum 2 days per week</li>
+      <li>20 Hours ECE funding available — eligibility via the Ministry of Education</li>
+      <li>Fees invoiced fortnightly in advance</li>
+      <li>4 weeks' written notice required to change or cease care</li>
+      <li>Immunisation records required prior to commencement</li>
+      <li>All enquiries subject to availability</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div style="margin-bottom:0.3rem;">
+          <span class="footer-logo-text">Bloom <span>Childcare</span></span>
+        </div>
+        <span class="footer-logo-sub">Where children grow · Greenfield NZ</span>
+      </div>
+      <p>Nurturing little ones to grow, discover, and bloom — one joyful, curious day at a time.</p>
+      <div class="footer-socials">
+        <a href="#" class="fsoc" title="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="fsoc" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="rgba(255,255,255,0.7)" stroke="none"/></svg></a>
+        <a href="#" class="fsoc" title="Pinterest"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.76 1.27-5.38 1.27-5.38s-.32-.65-.32-1.6c0-1.5.87-2.63 1.95-2.63.92 0 1.37.69 1.37 1.52 0 .93-.59 2.32-.9 3.61-.25 1.07.54 1.95 1.59 1.95 1.9 0 3.18-2.43 3.18-5.32 0-2.19-1.48-3.82-3.94-3.82-2.87 0-4.67 2.15-4.67 4.55 0 .82.24 1.41.61 1.85.07.08.08.15.06.24l-.22.9c-.04.14-.13.17-.3.1-1.12-.46-1.63-1.69-1.63-3.07 0-2.86 2.4-6.3 7.17-6.3 3.84 0 6.38 2.79 6.38 5.79 0 3.96-2.2 6.93-5.42 6.93-1.08 0-2.1-.58-2.45-1.24l-.68 2.56c-.25.93-.9 2.08-1.34 2.77.95.28 1.97.44 3.01.44 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="bloom-about.html#vision">Vision &amp; Values</a></li>
+        <li><a href="bloom-about.html#curriculum">Curriculum</a></li>
+        <li><a href="bloom-about.html#environments">Environments</a></li>
+        <li><a href="bloom-about.html#nutrition">Nutrition</a></li>
+        <li><a href="bloom-about.html#sustainability">Sustainability</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Classrooms</h5>
+      <ul>
+        <li><a href="bloom-classrooms.html">Seedlings (0–12m)</a></li>
+        <li><a href="bloom-classrooms.html">Buds (1–2 yrs)</a></li>
+        <li><a href="bloom-classrooms.html">Sprouts (2–3 yrs)</a></li>
+        <li><a href="bloom-classrooms.html">Blossoms (3–5 yrs)</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>More</h5>
+      <ul>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">CCS Information</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h5>Contact</h5>
+      <p><a href="tel:090000000">(09) 000 0000</a></p>
+      <p><a href="mailto:hello@bloomchildcare.co.nz">hello@bloomchildcare.co.nz</a></p>
+      <p style="margin-top:0.8rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">42 Garden Grove<br>Greenfield</p>
+    </div>
+  </div>
+
+  <div style="max-width:1320px; margin:0 auto; padding: 0 5%;">
+    <div class="footer-bottom-bar">
+      <span>©2026 Bloom Childcare. All Rights Reserved.</span>
+      <span>
+        <a href="#">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="#">Terms of Service</a>
+        &nbsp;·&nbsp;
+        <a href="#">Complaints Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

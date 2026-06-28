@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Bloom Childcare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:      #FAF8F4;
+      --cream-dk:   #F0EBE3;
+      --blush:      #DBA8AC;
+      --blush-lt:   #F4E3E4;
+      --blush-bg:   #FAF0F1;
+      --terra:      #C4623A;
+      --terra-lt:   #EDD5C8;
+      --terra-dk:   #A34E2C;
+      --mustard:    #C98A28;
+      --mustard-lt: #F5E4BF;
+      --navy:       #3D5A70;
+      --navy-dk:    #2A3D50;
+      --navy-lt:    #D0DCE5;
+      --sage:       #7A9472;
+      --sage-lt:    #C8D8C4;
+      --sage-bg:    #EDF3EC;
+      --grey-blue:  #A8B8C4;
+      --text:       #2A3D50;
+      --text-md:    #5C6E7A;
+      --text-lt:    #8A9BA6;
+      --white:      #FFFFFF;
+      --border:     #E8E0D8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; line-height: 1.65; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    p { font-size: 1rem; color: var(--text-md); line-height: 1.8; }
+
+    /* ─── SQUIGGLE DECORATION ─── */
+    .squig { display: block; }
+
+    /* ─── FLOWER MARK ─── */
+    .flower-mark { display: inline-block; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(250,248,244,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; }
+    .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--navy-dk); line-height: 1; }
+    .nav-logo-text span { display: block; font-size: 0.7rem; font-weight: 400; font-style: italic; color: var(--terra); letter-spacing: 0.12em; font-family: 'DM Sans', sans-serif; margin-top: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a {
+      display: block; padding: 0 1.1rem; height: 72px; line-height: 72px;
+      font-size: 0.88rem; font-weight: 500; color: var(--text-md);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links > li > a:hover { color: var(--terra); }
+    /* Dropdown */
+    .nav-dropdown {
+      position: absolute; top: 100%; left: 0;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 0.5rem 0;
+      min-width: 200px;
+      box-shadow: 0 8px 32px rgba(42,61,80,0.12);
+      opacity: 0; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      list-style: none;
+    }
+    .nav-links > li:hover .nav-dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .nav-dropdown li a { display: block; padding: 0.55rem 1.2rem; font-size: 0.85rem; color: var(--text-md); transition: color 0.15s, background 0.15s; border-radius: 0.5rem; margin: 0 0.3rem; }
+    .nav-dropdown li a:hover { color: var(--terra); background: var(--terra-lt); }
+    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-socials { display: flex; gap: 0.6rem; }
+    .nav-socials a { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--text-lt); transition: color 0.2s; }
+    .nav-socials a:hover { color: var(--terra); }
+    .btn-enrol {
+      background: var(--terra); color: var(--white);
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      font-size: 0.875rem; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-enrol:hover { background: var(--terra-dk); transform: translateY(-1px); }
+
+    /* ─── PAGE HERO ─── */
+    .page-hero {
+      background: var(--navy-dk);
+      margin-top: 72px;
+    }
+    .page-hero-inner {
+      padding: 8rem 5% 5rem;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      color: var(--white);
+      max-width: 680px;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--blush); }
+    .page-hero-sub {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.1rem;
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    /* ─── SECTION WRAPPER ─── */
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 5%; }
+
+    /* ─── INTRO STRIP ─── */
+    .intro-strip {
+      background: var(--white);
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .intro-strip-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 6rem; align-items: center;
+    }
+    .intro-strip-left {}
+    .tag-line {
+      font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--terra);
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tag-dash { width: 24px; height: 1.5px; background: var(--terra); }
+    .intro-strip h2 {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      color: var(--navy-dk);
+    }
+    .intro-strip h2 em { color: var(--terra); font-style: italic; }
+    .intro-strip-right {}
+    .intro-strip p { font-size: 1.05rem; line-height: 1.85; color: var(--text-md); margin-bottom: 1.5rem; }
+    .link-arrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-weight: 600; font-size: 0.9rem; color: var(--terra);
+      transition: gap 0.2s;
+    }
+    .link-arrow:hover { gap: 0.8rem; }
+    .link-arrow svg { transition: transform 0.2s; }
+    .link-arrow:hover svg { transform: translateX(3px); }
+
+    /* ─── ALTERNATING SPLIT SECTIONS ─── */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+    .split.reverse { direction: rtl; }
+    .split.reverse > * { direction: ltr; }
+    .split-img {
+      position: relative; overflow: hidden;
+      min-height: 500px;
+    }
+    .split-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .split:hover .split-img img { transform: scale(1.03); }
+    .split:not(.reverse) .split-img { border-radius: 0; }
+    .split.reverse .split-img { border-radius: 0; }
+    .split-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 6%;
+    }
+    .split-content h2 {
+      font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+      color: var(--navy-dk);
+      margin-bottom: 1.2rem;
+    }
+    .split-content h2 em { font-style: italic; color: var(--terra); }
+    .split-content p { margin-bottom: 1rem; font-size: 1rem; }
+    .split-content p:last-of-type { margin-bottom: 1.8rem; }
+    .split-links { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+    /* Background variants */
+    .split.bg-cream { background: var(--cream); }
+    .split.bg-white { background: var(--white); }
+    .split.bg-blush { background: var(--blush-bg); }
+    .split.bg-sage { background: var(--sage-bg); }
+    /* Decorative squiggle on split sections */
+    .split-deco {
+      position: absolute; z-index: 2;
+    }
+    .split-deco.tl { top: 1.5rem; left: 1.5rem; }
+    .split-deco.br { bottom: 1.5rem; right: 1.5rem; }
+
+    /* ─── 5-PILLAR GRID ─── */
+    .pillars { background: var(--cream); padding: 5.5rem 0; }
+    .pillars-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+    }
+    .pillars-header {
+      text-align: center; margin-bottom: 3.5rem;
+    }
+    .pillars-header h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--navy-dk); margin-bottom: 0.6rem; }
+    .pillars-header h2 em { color: var(--terra); font-style: italic; }
+    .pillars-header p { color: var(--text-md); font-size: 0.95rem; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+    }
+    .pillar-card {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 0.5rem;
+    }
+    .pillar-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem; flex-shrink: 0;
+    }
+    .pillar-card-text h3 { font-size: 0.95rem; color: var(--navy-dk); font-weight: 700; margin-bottom: 0.4rem; }
+    .pillar-card-text p { font-size: 0.82rem; color: var(--text-md); line-height: 1.65; }
+    .pillar-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      color: var(--terra); font-size: 0.78rem; font-weight: 600;
+      margin-top: 0.7rem;
+      transition: gap 0.2s;
+    }
+    .pillar-card:hover .pillar-link { gap: 0.6rem; }
+    .pi-terra   { background: var(--terra-lt); }
+    .pi-mustard { background: var(--mustard-lt); }
+    .pi-sage    { background: var(--sage-lt); }
+    .pi-blush   { background: var(--blush-lt); }
+    .pi-blue    { background: var(--navy-lt); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--cream); padding: 5.5rem 0; }
+    .testi-header {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      margin-bottom: 3rem;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .testi-header h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--navy-dk); }
+    .testi-grid {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .testi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(42,61,80,0.08); }
+    .testi-stars { font-size: 0.9rem; color: var(--mustard); letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .testi-quote { font-size: 0.97rem; color: var(--text-md); line-height: 1.8; font-style: italic; margin-bottom: 1.5rem; }
+    .testi-rule { height: 1px; background: var(--border); margin-bottom: 1.2rem; }
+    .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+    .testi-av {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--terra-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--terra);
+      font-weight: 700;
+    }
+    .testi-av.b { background: var(--navy-lt); color: var(--navy); }
+    .testi-av.c { background: var(--sage-bg); color: var(--sage); }
+    .testi-name { font-size: 0.9rem; font-weight: 600; color: var(--navy-dk); }
+    .testi-sub { font-size: 0.78rem; color: var(--text-lt); }
+    .testi-deco { position: absolute; bottom: 1rem; right: 1.2rem; opacity: 0.08; }
+
+    /* ─── ENROLMENT CONDITIONS ─── */
+    .enrol-conditions {
+      background: var(--white);
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .enrol-conditions-inner {
+      max-width: 1320px; margin: 0 auto; padding: 0 5%;
+    }
+    .enrol-conditions h4 { font-size: 0.85rem; font-weight: 600; color: var(--text-lt); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .enrol-conditions ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
+    .enrol-conditions ul li { font-size: 0.82rem; color: var(--text-lt); display: flex; align-items: center; gap: 0.4rem; }
+    .enrol-conditions ul li::before { content: '·'; color: var(--terra); font-size: 1.2rem; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy-dk); color: rgba(255,255,255,0.65); }
+    .footer-main {
+      max-width: 1320px; margin: 0 auto; padding: 4.5rem 5% 3rem;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-brand { }
+    .footer-logo { margin-bottom: 1rem; }
+    .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--white); display: block; }
+    .footer-logo-text span { color: var(--terra-lt); }
+    .footer-logo-sub { font-size: 0.72rem; font-style: italic; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 220px; margin-bottom: 1.5rem; }
+    .footer-socials { display: flex; gap: 0.6rem; }
+    .fsoc { width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .fsoc:hover { background: var(--terra); }
+    .footer-col h5 { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.4); margin-bottom: 1.1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.5rem; }
+    .footer-col ul li a { font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--terra-lt); }
+    .footer-contact p { font-size: 0.88rem; margin-bottom: 0.5rem; line-height: 1.6; }
+    .footer-contact a { color: rgba(255,255,255,0.65); transition: color 0.2s; }
+    .footer-contact a:hover { color: var(--terra-lt); }
+    .footer-bottom-bar {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 1.5rem 5%;
+      max-width: 1320px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom-bar a { color: var(--grey-blue); transition: color 0.2s; }
+    .footer-bottom-bar a:hover { color: var(--white); }
+
+    /* ─── HAMBURGER + MOBILE DRAWER ─── */
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy-dk); border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    nav.nav-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.nav-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-mobile-drawer {
+      display: none; position: absolute; top: 72px; left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 1.2rem 5% 1.5rem;
+      box-shadow: 0 8px 24px rgba(42,61,80,0.1);
+    }
+    .nav-mobile-drawer a {
+      display: block; padding: 0.75rem 0;
+      font-size: 1rem; font-weight: 500; color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-mobile-drawer a:last-child { border-bottom: none; }
+    .nav-mobile-drawer a:hover { color: var(--terra); }
+    nav.nav-open .nav-mobile-drawer { display: block; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 900px) {
+      .split { grid-template-columns: 1fr; }
+      .split.reverse { direction: ltr; }
+      .split-img { min-height: 320px; border-radius: 0 !important; }
+      .intro-strip-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .pillars-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      /* Nav */
+      .nav-links { display: none; }
+      .nav-socials { display: none; }
+      .nav-hamburger { display: flex; }
+
+      /* Intro strip */
+      .intro-strip-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+
+      /* Split sections */
+      .split { grid-template-columns: 1fr; }
+      .split.reverse { direction: ltr; }
+      .split-img { min-height: 260px; }
+      .split-content { padding: 2.5rem 5%; }
+      .split-links { flex-wrap: wrap; gap: 0.75rem; }
+
+      /* Pillars */
+      .pillars-inner { padding: 0 5%; }
+      .pillars-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+      /* Page hero */
+      .page-hero-inner { padding: 4rem 5% 3rem; }
+      .page-hero h1 { font-size: 2.2rem; }
+      .page-hero-sub { font-size: 0.95rem; }
+
+      /* Testimonials */
+      .testi-grid { grid-template-columns: 1fr; }
+      .testi-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+
+      /* Footer */
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 3rem 5% 2rem; }
+      .footer-brand { grid-column: span 2; }
+      .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 0.5rem; font-size: 0.75rem; }
+
+      /* General section padding */
+      .pillars { padding: 3.5rem 0; }
+      .testimonials { padding: 3.5rem 0; }
+      .enrol-conditions { padding: 2rem 0; }
+      .enrol-conditions ul { flex-direction: column; gap: 0.4rem; }
+
+      /* Section headings */
+      h2 { font-size: clamp(1.5rem, 6vw, 2rem) !important; }
+    }
+    @media (max-width: 480px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: span 1; }
+      .page-hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-text">
+        Bloom Childcare
+        <span>Where children grow</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="bloom-about.html">About</a>
+        <ul class="nav-dropdown">
+          <li><a href="bloom-about.html#vision">Vision &amp; Values</a></li>
+          <li><a href="bloom-about.html#curriculum">Curriculum</a></li>
+          <li><a href="bloom-about.html#environments">Environments</a></li>
+          <li><a href="bloom-about.html#nutrition">Nutrition</a></li>
+          <li><a href="bloom-about.html#sustainability">Sustainability</a></li>
+        </ul>
+      </li>
+      <li><a href="bloom-classrooms.html">Classrooms</a></li>
+      <li><a href="bloom-our-centre.html">Our Centre</a></li>
+      <li><a href="bloom-contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="nav-socials">
+        <a href="#" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+      <a href="bloom-contact.html" class="btn-enrol">Enquire Now</a>
+      <button class="nav-hamburger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('nav-open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile-drawer">
+    <a href="bloom-about.html">About</a>
+    <a href="bloom-classrooms.html">Classrooms</a>
+    <a href="bloom-our-centre.html">Our Centre</a>
+    <a href="bloom-contact.html">Contact</a>
+    <a href="bloom-contact.html" style="margin-top:0.75rem; background:var(--terra); color:var(--white); text-align:center; border-radius:50px; padding:0.75rem 1rem; font-weight:600; border-bottom:none;">Enquire Now</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE HERO
+════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="tag-line" style="color:rgba(255,255,255,0.55);"><div class="tag-dash" style="background:rgba(255,255,255,0.35);"></div> About Bloom</div>
+    <h1>Where children grow,<br><em>together</em></h1>
+    <p class="page-hero-sub">Our philosophy is simple: every child deserves to feel safe, valued, and endlessly curious. Everything we do at Bloom flows from that belief.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     INTRO / VISION STRIP
+════════════════════════════════════════════ -->
+<div class="intro-strip" id="vision">
+  <div class="intro-strip-inner">
+    <div class="intro-strip-left">
+      <div class="tag-line"><div class="tag-dash"></div> Our Philosophy</div>
+      <h2>It all starts<br>with <em>play</em></h2>
+    </div>
+    <div class="intro-strip-right">
+      <p>At Bloom, we believe that childhood is a time to be cherished — not rushed. Our play-based approach recognises that children learn best when they feel safe, valued, and free to follow their curiosity wherever it leads.</p>
+      <p>We draw from the Early Years Learning Framework, weaving together intentional teaching, genuine relationships, and beautifully prepared environments to support every child's unique journey.</p>
+      <a href="bloom-about.html#about" class="link-arrow">
+        Share Our Vision
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SPLIT 1 — PLAY & CREATIVITY (image right)
+════════════════════════════════════════════ -->
+<section class="split bg-cream" id="about">
+  <div class="split-content">
+    <div class="tag-line"><div class="tag-dash"></div> Why Bloom</div>
+    <h2>A place where curiosity<br>is <em>always</em> welcome</h2>
+    <p>We create rich, meaningful experiences that go far beyond keeping children occupied. Every activity, every conversation, every moment of mud-kitchen magic is intentional — designed to stretch little minds and warm little hearts.</p>
+    <p>At Bloom, children are seen as capable, competent, and full of ideas. We follow their lead and walk alongside them as they build confidence, friendships, and a genuine love of learning.</p>
+    <div class="split-links">
+      <a href="bloom-about.html#curriculum" class="link-arrow">
+        Our Curriculum
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="split-img">
+    <img src="child-with-paint.jpg" alt="Child joyfully covered in paint — creativity at Bloom" />
+    <div class="split-deco br">
+      <svg width="80" height="36" viewBox="0 0 80 36" fill="none"><path d="M4 18 C14 4, 30 32, 46 18 C62 4, 72 32, 76 18" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SPLIT 2 — EDUCATORS (image left)
+════════════════════════════════════════════ -->
+<section class="split reverse bg-white" id="curriculum">
+  <div class="split-img">
+    <img src="teacher-and-child-on-playground.jpg" alt="Bloom educator supporting a child on the playground" />
+    <div class="split-deco tl">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="10" rx="7" ry="11" fill="rgba(196,98,58,0.25)"/>
+        <ellipse cx="32" cy="54" rx="7" ry="11" fill="rgba(196,98,58,0.25)"/>
+        <ellipse cx="10" cy="32" rx="11" ry="7" fill="rgba(219,168,172,0.25)"/>
+        <ellipse cx="54" cy="32" rx="11" ry="7" fill="rgba(219,168,172,0.25)"/>
+        <circle cx="32" cy="32" r="10" fill="rgba(255,255,255,0.8)"/>
+        <circle cx="32" cy="32" r="5" fill="rgba(201,138,40,0.6)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="split-content" style="background: var(--white);">
+    <div class="tag-line"><div class="tag-dash"></div> Our Educators</div>
+    <h2>Qualified kaiako,<br><em>meaningful</em> learning</h2>
+    <p>Every member of our teaching team holds or is working towards their Early Childhood Education qualification. But qualifications are just the beginning — we hire for warmth, curiosity, and a genuine belief in every child's potential.</p>
+    <p>Our educators build real, lasting relationships with children and families. They observe deeply, plan intentionally, and celebrate every milestone — big or small.</p>
+    <div class="split-links">
+      <a href="bloom-contact.html" class="link-arrow">
+        Meet the Team
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SPLIT 3 — ENVIRONMENTS (image right)
+════════════════════════════════════════════ -->
+<section class="split bg-blush" id="environments">
+  <div class="split-content" style="background: var(--blush-bg);">
+    <div class="tag-line"><div class="tag-dash"></div> Our Environments</div>
+    <h2>Made to feel like<br>a <em>second home</em></h2>
+    <p>Our centre is designed with children in mind — every corner, every shelf, every patch of garden. We create spaces that are beautiful, thoughtfully resourced, and calm; places where children feel genuinely at home and inspired to explore.</p>
+    <p>Natural materials, soft light, and soothing colours set the tone, while dedicated spaces for messy play, quiet reflection, and big outdoor adventures give children agency over how they spend their day.</p>
+    <div class="split-links">
+      <a href="bloom-our-centre.html" class="link-arrow">
+        Explore Our Spaces
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="split-img">
+    <img src="classroom.jpg" alt="Beautiful modern classroom environment at Bloom Childcare" />
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SPLIT 4 — COMMUNITY (image left)
+════════════════════════════════════════════ -->
+<section class="split reverse bg-sage" id="community">
+  <div class="split-img">
+    <img src="teacher-on-couch-with-children.jpg" alt="Warm, nurturing environment — educator with children at Bloom" />
+  </div>
+  <div class="split-content" style="background: var(--sage-bg);">
+    <div class="tag-line"><div class="tag-dash"></div> Our Community</div>
+    <h2>A centre where<br>families <em>belong</em></h2>
+    <p>Bloom isn't just a place you drop your child off — it's a community you belong to. We believe that when families feel welcome, informed, and genuinely partnered in their child's care, everyone thrives.</p>
+    <p>We communicate openly and often, celebrate your child's milestones with you, and create regular opportunities to connect. Your family's values, culture, and story matter deeply to us.</p>
+    <div class="split-links">
+      <a href="bloom-contact.html" class="link-arrow">
+        Get in Touch
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     5-PILLAR GRID
+════════════════════════════════════════════ -->
+<div class="pillars" id="pillars">
+  <div class="pillars-inner">
+    <div class="pillars-header">
+      <h2>Everything we do,<br><em>intentionally</em></h2>
+      <p>Five pillars guide every decision we make — from how we set up a room to what we serve for morning tea.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card" id="nutrition">
+        <div class="pillar-icon pi-terra">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C4623A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 12 8 10 5 6c4 0 7 2 7 6z"/><path d="M12 12c0 0 4-2 7-6-4 0-7 2-7 6z"/></svg>
+        </div>
+        <div class="pillar-card-text">
+          <h3>Vision &amp; Values</h3>
+          <p>Play-based, child-led learning where every child is seen as capable, curious, and full of potential.</p>
+          <a href="bloom-about.html#vision" class="pillar-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon pi-mustard">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C98A28" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div class="pillar-card-text">
+          <h3>Curriculum</h3>
+          <p>Rooted in the EYLF, our curriculum is intentional, responsive, and woven through every moment of the day.</p>
+          <a href="bloom-about.html#curriculum" class="pillar-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon pi-sage">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A9472" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="pillar-card-text">
+          <h3>Environments</h3>
+          <p>Thoughtfully designed spaces using natural materials, soothing colours, and purposeful resources.</p>
+          <a href="bloom-about.html#environments" class="pillar-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon pi-blush">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DBA8AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="pillar-card-text">
+          <h3>Nutrition</h3>
+          <p>Fresh, seasonal menus planned by a qualified nutritionist. Warm, home-cooked meals included daily.</p>
+          <a href="bloom-about.html#nutrition" class="pillar-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div class="pillar-card" id="sustainability">
+        <div class="pillar-icon pi-blue">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3D5A70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1-4 4-7 10-8"/><path d="M12 22V11"/><path d="M12 11C12 11 7 8 5 3c4.5 1 7 4 7 8z"/><path d="M12 11c0 0 5-3 7-8-4.5 1-7 4-7 8z"/></svg>
+        </div>
+        <div class="pillar-card-text">
+          <h3>Sustainability</h3>
+          <p>We teach children to care for our planet through gardening, composting, and respect for the natural world.</p>
+          <a href="bloom-about.html#sustainability" class="pillar-link">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-header">
+    <div>
+      <div class="tag-line"><div class="tag-dash"></div> Families</div>
+      <h2>What families<br>are saying</h2>
+    </div>
+    <a href="bloom-contact.html" class="link-arrow" style="margin-bottom: 0.5rem;">
+      Read more stories
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Dropping Mia off used to be such a struggle — now she runs through the door! The educators genuinely know her, remember everything she loves, and she has absolutely blossomed this year. I couldn't recommend Bloom more highly."</p>
+      <div class="testi-rule"></div>
+      <div class="testi-author">
+        <div class="testi-av">SL</div>
+        <div>
+          <div class="testi-name">Sarah L.</div>
+          <div class="testi-sub">Mum to Mia, age 3 · Blossoms Room</div>
+        </div>
+      </div>
+      <div class="testi-deco">
+        <svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="7" rx="4" ry="7" fill="#C4623A"/><ellipse cx="20" cy="33" rx="4" ry="7" fill="#C4623A"/><ellipse cx="7" cy="20" rx="7" ry="4" fill="#DBA8AC"/><ellipse cx="33" cy="20" rx="7" ry="4" fill="#DBA8AC"/><circle cx="20" cy="20" r="6" fill="#C98A28"/></svg>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"We were nervous leaving Noah for the first time, but the whole team at Bloom made the transition so smooth and thoughtful. The daily photos and updates meant we never felt out of the loop — it felt like a true partnership from day one."</p>
+      <div class="testi-rule"></div>
+      <div class="testi-author">
+        <div class="testi-av b">JP</div>
+        <div>
+          <div class="testi-name">James &amp; Priya</div>
+          <div class="testi-sub">Parents of Noah, 18 months · Buds Room</div>
+        </div>
+      </div>
+      <div class="testi-deco">
+        <svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="7" rx="4" ry="7" fill="#3D5A70"/><ellipse cx="20" cy="33" rx="4" ry="7" fill="#3D5A70"/><ellipse cx="7" cy="20" rx="7" ry="4" fill="#A8B8C4"/><ellipse cx="33" cy="20" rx="7" ry="4" fill="#A8B8C4"/><circle cx="20" cy="20" r="6" fill="#C98A28"/></svg>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"The garden program is something else — Lily came home last week telling me about the worms she found, the carrots they planted, and a ladybug she named Gerald. That's exactly the childhood I dreamed of for her."</p>
+      <div class="testi-rule"></div>
+      <div class="testi-author">
+        <div class="testi-av c">EC</div>
+        <div>
+          <div class="testi-name">Emma C.</div>
+          <div class="testi-sub">Mum to Lily, age 4 · Blossoms Room</div>
+        </div>
+      </div>
+      <div class="testi-deco">
+        <svg width="40" height="40" viewBox="0 0 40 40"><ellipse cx="20" cy="7" rx="4" ry="7" fill="#7A9472"/><ellipse cx="20" cy="33" rx="4" ry="7" fill="#7A9472"/><ellipse cx="7" cy="20" rx="7" ry="4" fill="#C8D8C4"/><ellipse cx="33" cy="20" rx="7" ry="4" fill="#C8D8C4"/><circle cx="20" cy="20" r="6" fill="#C98A28"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ENROLMENT CONDITIONS
+════════════════════════════════════════════ -->
+<div class="enrol-conditions">
+  <div class="enrol-conditions-inner">
+    <h4>Enrolment Conditions</h4>
+    <ul>
+      <li>Minimum 2 days per week</li>
+      <li>20 Hours ECE funding available — eligibility via the Ministry of Education</li>
+      <li>Fees invoiced fortnightly in advance</li>
+      <li>4 weeks' written notice required to change or cease care</li>
+      <li>Immunisation records required prior to commencement</li>
+      <li>All enquiries subject to availability</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div style="margin-bottom:0.3rem;">
+          <span class="footer-logo-text">Bloom <span>Childcare</span></span>
+        </div>
+        <span class="footer-logo-sub">Where children grow · Greenfield NZ</span>
+      </div>
+      <p>Nurturing little ones to grow, discover, and bloom — one joyful, curious day at a time.</p>
+      <div class="footer-socials">
+        <a href="#" class="fsoc" title="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="fsoc" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="rgba(255,255,255,0.7)" stroke="none"/></svg></a>
+        <a href="#" class="fsoc" title="Pinterest"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.76 1.27-5.38 1.27-5.38s-.32-.65-.32-1.6c0-1.5.87-2.63 1.95-2.63.92 0 1.37.69 1.37 1.52 0 .93-.59 2.32-.9 3.61-.25 1.07.54 1.95 1.59 1.95 1.9 0 3.18-2.43 3.18-5.32 0-2.19-1.48-3.82-3.94-3.82-2.87 0-4.67 2.15-4.67 4.55 0 .82.24 1.41.61 1.85.07.08.08.15.06.24l-.22.9c-.04.14-.13.17-.3.1-1.12-.46-1.63-1.69-1.63-3.07 0-2.86 2.4-6.3 7.17-6.3 3.84 0 6.38 2.79 6.38 5.79 0 3.96-2.2 6.93-5.42 6.93-1.08 0-2.1-.58-2.45-1.24l-.68 2.56c-.25.93-.9 2.08-1.34 2.77.95.28 1.97.44 3.01.44 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="bloom-about.html#vision">Vision &amp; Values</a></li>
+        <li><a href="bloom-about.html#curriculum">Curriculum</a></li>
+        <li><a href="bloom-about.html#environments">Environments</a></li>
+        <li><a href="bloom-about.html#nutrition">Nutrition</a></li>
+        <li><a href="bloom-about.html#sustainability">Sustainability</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Classrooms</h5>
+      <ul>
+        <li><a href="bloom-classrooms.html">Seedlings (0–12m)</a></li>
+        <li><a href="bloom-classrooms.html">Buds (1–2 yrs)</a></li>
+        <li><a href="bloom-classrooms.html">Sprouts (2–3 yrs)</a></li>
+        <li><a href="bloom-classrooms.html">Blossoms (3–5 yrs)</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>More</h5>
+      <ul>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">CCS Information</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h5>Contact</h5>
+      <p><a href="tel:090000000">(09) 000 0000</a></p>
+      <p><a href="mailto:hello@bloomchildcare.co.nz">hello@bloomchildcare.co.nz</a></p>
+      <p style="margin-top:0.8rem; font-size:0.82rem; color:rgba(255,255,255,0.4);">42 Garden Grove<br>Greenfield</p>
+    </div>
+  </div>
+
+  <div style="max-width:1320px; margin:0 auto; padding: 0 5%;">
+    <div class="footer-bottom-bar">
+      <span>©2026 Bloom Childcare. All Rights Reserved.</span>
+      <span>
+        <a href="#">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="#">Terms of Service</a>
+        &nbsp;·&nbsp;
+        <a href="#">Complaints Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
